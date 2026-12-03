@@ -2,6 +2,7 @@
 window.RL = {
   phone: '+971 4 123 4567', tel: '+97141234567', wa: '971501234567', email: 'info@rashidlaw.ae',
   img: id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=75`,
+  imgF: (id, w, h) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&crop=faces&w=${w}&h=${h}&q=75`,
   imgS: (id, w = 600, h) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? '&h=' + h : ''}&q=75`,
   P: {
     hero: ['1505664194779-8beaceb93744', '1479142506502-19b3a3b7ff33', '1575505586569-646b2ca898fc'],
@@ -37,25 +38,25 @@ window.RL = {
   ],
 
   lawyers: [
-    { id: 1, img: '1519085360753-af0119f7cbe7', yrs: 30, sv: ['biz', 'civil', 'con'],
+    { id: 1, img: '1624411024074-18a756682b50', yrs: 30, sv: ['biz', 'civil', 'con'],
       en: { n: 'Rashid Al Mansoori', r: 'Founder & Managing Partner', b: 'Licensed before the Federal Supreme Court and the Dubai Court of Cassation. Three decades advising Emirati families and regional companies.' },
       ar: { n: 'راشد المنصوري', r: 'المؤسس والشريك المدير', b: 'محامٍ مرخّص أمام المحكمة الاتحادية العليا ومحكمة التمييز في دبي. ثلاثون عامًا في خدمة العائلات الإماراتية والشركات في المنطقة.' } },
-    { id: 2, img: '1560250097-0b93528c311a', yrs: 18, sv: ['crim', 'car', 'ins'],
+    { id: 2, img: '1720722023448-8e67fca07e1c', yrs: 18, sv: ['crim', 'car', 'ins'],
       en: { n: 'Khalid Al Shamsi', r: 'Senior Partner, Litigation', b: 'Criminal and traffic litigation specialist with more than 600 cases pleaded across the Emirates.' },
       ar: { n: 'خالد الشامسي', r: 'شريك أول، التقاضي', b: 'متخصص في القضايا الجزائية والمرورية، ترافع في أكثر من 600 قضية في مختلف إمارات الدولة.' } },
-    { id: 3, img: '1573496359142-b8d87734a5a2', yrs: 12, sv: ['fam', 'civil'],
+    { id: 3, img: '1664575602554-2087b04935a5', yrs: 12, sv: ['fam', 'civil'],
       en: { n: 'Mariam Al Hammadi', r: 'Partner, Family & Personal Status', b: 'Handles divorce, custody and inheritance matters with discretion and care.' },
       ar: { n: 'مريم الحمادي', r: 'شريكة، الأحوال الشخصية', b: 'تتولى قضايا الطلاق والحضانة والمواريث بسرية واهتمام.' } },
-    { id: 4, img: '1573497019940-1c28c88b4f3e', yrs: 9, sv: ['re', 'con', 'biz'],
+    { id: 4, img: '1682616443645-a7526f633c83', yrs: 9, sv: ['re', 'con', 'biz'],
       en: { n: 'Fatima Al Ketbi', r: 'Senior Associate, Real Estate', b: 'Advises developers and buyers on off-plan contracts, RERA rules and rental disputes.' },
       ar: { n: 'فاطمة الكتبي', r: 'محامية أولى، القانون العقاري', b: 'تقدم الاستشارات للمطورين والمشترين في عقود البيع على الخريطة وأنظمة ريرا ونزاعات الإيجار.' } }
   ],
 
   testimonials: [
-    { en: { n: 'Ahmed Al Mazrouei', r: 'Business Owner, Abu Dhabi', q: 'Professional, trustworthy, and highly knowledgeable. They handled my case with great care and achieved excellent results.' }, ar: { n: 'أحمد المزروعي', r: 'رجل أعمال، أبوظبي', q: 'محترفون وموثوقون وعلى دراية واسعة. تعاملوا مع قضيتي بعناية كبيرة وحققوا نتائج ممتازة.' } },
-    { en: { n: 'Sara Al Nuaimi', r: 'Entrepreneur, Ajman', q: 'Excellent legal support and clear communication throughout the process. I highly recommend their services.' }, ar: { n: 'سارة النعيمي', r: 'رائدة أعمال، عجمان', q: 'دعم قانوني ممتاز وتواصل واضح طوال الإجراءات. أنصح بخدماتهم بشدة.' } },
-    { en: { n: 'Omar Al Falasi', r: 'Real Estate Investor, Dubai', q: 'They reviewed every off-plan contract before I signed and caught issues that would have cost me a fortune.' }, ar: { n: 'عمر الفلاسي', r: 'مستثمر عقاري، دبي', q: 'راجعوا كل عقد شراء على الخريطة قبل التوقيع واكتشفوا مشكلات كانت ستكلفني الكثير.' } },
-    { en: { n: 'Laila Al Suwaidi', r: 'Teacher, Sharjah', q: 'During a very hard family case they were patient, discreet and always available to answer my questions.' }, ar: { n: 'ليلى السويدي', r: 'معلمة، الشارقة', q: 'في قضية أسرية صعبة كانوا صبورين وكتومين ومتاحين دائمًا للرد على أسئلتي.' } }
+    { img: '1733065108435-3789ed8faf55', en: { n: 'Ahmed Al Mazrouei', r: 'Business Owner, Abu Dhabi', q: 'Professional, trustworthy, and highly knowledgeable. They handled my case with great care and achieved excellent results.' }, ar: { n: 'أحمد المزروعي', r: 'رجل أعمال، أبوظبي', q: 'محترفون وموثوقون وعلى دراية واسعة. تعاملوا مع قضيتي بعناية كبيرة وحققوا نتائج ممتازة.' } },
+    { img: '1771984019563-bd7141147457', en: { n: 'Sara Al Nuaimi', r: 'Entrepreneur, Ajman', q: 'Excellent legal support and clear communication throughout the process. I highly recommend their services.' }, ar: { n: 'سارة النعيمي', r: 'رائدة أعمال، عجمان', q: 'دعم قانوني ممتاز وتواصل واضح طوال الإجراءات. أنصح بخدماتهم بشدة.' } },
+    { img: '1554400695-5973d75d179e', en: { n: 'Omar Al Falasi', r: 'Real Estate Investor, Dubai', q: 'They reviewed every off-plan contract before I signed and caught issues that would have cost me a fortune.' }, ar: { n: 'عمر الفلاسي', r: 'مستثمر عقاري، دبي', q: 'راجعوا كل عقد شراء على الخريطة قبل التوقيع واكتشفوا مشكلات كانت ستكلفني الكثير.' } },
+    { img: '1606877096964-c306a05f4d6f', en: { n: 'Laila Al Suwaidi', r: 'Teacher, Sharjah', q: 'During a very hard family case they were patient, discreet and always available to answer my questions.' }, ar: { n: 'ليلى السويدي', r: 'معلمة، الشارقة', q: 'في قضية أسرية صعبة كانوا صبورين وكتومين ومتاحين دائمًا للرد على أسئلتي.' } }
   ],
 
   articles: [

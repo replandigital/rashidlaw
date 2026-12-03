@@ -54,7 +54,7 @@ function render() {
 
   // lawyers
   $('#lwT').innerHTML = `<p class="eyebrow">${T.lwE}</p><h2 class="h2">${T.lwH}</h2>`;
-  $('#lwG').innerHTML = D.lawyers.map(l => `<button class="lw" data-lw="${l.id}"><div class="lw-p"><img src="${D.imgS(l.img, 500, 625)}" alt="${esc(l[L].n)}" loading="lazy"><span class="tag">${num(l.yrs)}+ ${L === 'en' ? 'yrs' : 'عامًا'}</span></div><h3>${l[L].n}</h3><p>${l[L].r}</p></button>`).join('');
+  $('#lwG').innerHTML = D.lawyers.map(l => `<button class="lw" data-lw="${l.id}"><div class="lw-p"><img src="${D.imgF(l.img, 500, 625)}" alt="${esc(l[L].n)}" loading="lazy"><span class="tag">${num(l.yrs)}+ ${L === 'en' ? 'yrs' : 'عامًا'}</span></div><h3>${l[L].n}</h3><p>${l[L].r}</p></button>`).join('');
 
   // clients
   $('#clT').innerHTML = `<p class="eyebrow">${T.clE}</p><h2 class="h2">${T.clH}</h2>`;
@@ -62,7 +62,7 @@ function render() {
 
   // testimonials
   $('#tsT').innerHTML = `<p class="eyebrow">${T.tsE}</p><h2 class="h2">${T.tsH}</h2>`;
-  $('#tsG').innerHTML = D.testimonials.map(t => `<div class="tc"><span class="av">${ini(t[L].n)}</span><div><q>${t[L].q}</q><div class="foot"><div><b>${t[L].n}</b><small>${t[L].r}</small></div><div class="stars">${ic('star').repeat(5)}</div></div></div></div>`).join('');
+  $('#tsG').innerHTML = D.testimonials.map(t => `<div class="tc"><img src="${D.imgF(t.img, 160, 160)}" alt="${esc(t[L].n)}" loading="lazy"><div><q>${t[L].q}</q><div class="foot"><div><b>${t[L].n}</b><small>${t[L].r}</small></div><div class="stars">${ic('star').repeat(5)}</div></div></div></div>`).join('');
 
   // articles
   $('#arT').innerHTML = `<p class="eyebrow">${T.arE}</p><h2 class="h2">${T.arH}</h2>`;
@@ -123,7 +123,7 @@ function service(k) {
   const heroImg = { car: '1593115057322-e94b77572f20', biz: '1521791055366-0d553872125f', civil: '1589829545856-d10d557cf95f', ins: '1554224155-6726b3ff858f', re: '1423592707957-3b212afa6733', con: '1450101499163-c8848c66ca85', crim: '1575505586569-646b2ca898fc', fam: '1589391886645-d51941baf7fb' }[k];
   open(`<div class="mhero" style="background-image:url(${D.imgS(heroImg, 1000, 400)})"><div>${ic(s.ic)}<h2 class="mh">${s[L].n}</h2></div></div>
   <div class="mbody"><p style="font-size:15px;color:#3c4046">${s[L].d}</p><p class="h4" style="margin-top:20px">${T.what}</p><ul class="ticks">${s[L].l.map(x => `<li>${ic('check')}${x}</li>`).join('')}</ul>
-  <p class="h4">${T.lawyersFor}</p><div class="mini-lw">${lw.map(l => `<button data-lw="${l.id}"><img src="${D.imgS(l.img, 100, 100)}" alt=""><span>${l[L].n}<small>${l[L].r}</small></span></button>`).join('')}</div>
+  <p class="h4">${T.lawyersFor}</p><div class="mini-lw">${lw.map(l => `<button data-lw="${l.id}"><img src="${D.imgF(l.img, 100, 100)}" alt=""><span>${l[L].n}<small>${l[L].r}</small></span></button>`).join('')}</div>
   <button class="btn gold" data-book="${k}">${T.bookSv}${arrow}</button></div>`);
 }
 function allServices() {
@@ -132,7 +132,7 @@ function allServices() {
 }
 function lawyer(id) {
   const l = D.lawyers.find(x => x.id === +id);
-  open(`<div class="prof"><img src="${D.imgS(l.img, 600, 800)}" alt="${esc(l[L].n)}"><div class="mbody"><p class="eyebrow">${l[L].r}</p><h2 class="mh">${l[L].n}</h2><p class="ms">${num(l.yrs)} ${T.yrs}</p><p style="font-size:15px;color:#3c4046;margin-bottom:18px">${l[L].b}</p>
+  open(`<div class="prof"><img src="${D.imgF(l.img, 600, 800)}" alt="${esc(l[L].n)}"><div class="mbody"><p class="eyebrow">${l[L].r}</p><h2 class="mh">${l[L].n}</h2><p class="ms">${num(l.yrs)} ${T.yrs}</p><p style="font-size:15px;color:#3c4046;margin-bottom:18px">${l[L].b}</p>
   <p class="h4">${T.paE}</p><ul class="ticks" style="grid-template-columns:1fr">${l.sv.map(k => `<li>${ic('check')}${sv(k)[L].n}</li>`).join('')}</ul>
   <button class="btn gold" data-book data-law="${l.id}">${T.book} ${T.with} ${l[L].n.split(' ')[0]}${arrow}</button></div></div>`);
 }
