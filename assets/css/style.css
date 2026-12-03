@@ -197,7 +197,7 @@ html[dir=rtl] .marq-in{animation-name:marqr}
 .ts-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc(50% - 12px);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .ts-track::-webkit-scrollbar{display:none}
 .tc{scroll-snap-align:start;background:#fff;padding:30px;display:grid;grid-template-columns:76px 1fr;gap:22px;box-shadow:0 14px 30px -24px rgba(0,0,0,.35)}
-.tc img{width:76px;height:76px;border-radius:50%;object-fit:cover}
+.tc .av{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#1b242e,#0e1319);color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-size:28px;font-weight:700;border:2px solid var(--gold)}
 .tc q{display:block;font-size:14.5px;color:#30343a;margin-bottom:16px;quotes:"“" "”"}
 .tc .foot{display:flex;justify-content:space-between;align-items:end;gap:10px}
 .tc b{display:block;font-size:14px}.tc small{font-size:12px;color:var(--mut)}
