@@ -3,11 +3,13 @@
 const D = window.RL, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('rl_' + k)) ?? d } catch { return d } }, set: (k, v) => { try { localStorage.setItem('rl_' + k, JSON.stringify(v)) } catch {} } };
-let L = store.get('lang', 'en'), T = D.i18n[L], appts = store.get('appts', []);
+let L = store.get('lang2', 'ar'), T = D.i18n[L], appts = store.get('appts', []);
 const ic = n => `<svg><use href="#i-${n}"/></svg>`;
 const arrow = ic('arrow');
 const sv = k => D.services.find(s => s.k === k);
-const num = n => L === 'ar' ? n.toLocaleString('ar-EG') : n.toLocaleString('en-US');
+const num = n => n.toLocaleString('en-US');
+const uaeMob = v => { const d = v.replace(/\D/g, ''); return /^05\d{8}$/.test(d) || /^9715\d{8}$/.test(d) || /^009715\d{8}$/.test(d) };
+const ini = n => { const w = n.split(' '); return w[0][0] + ' ' + w[w.length - 1].replace(/^ال/, '')[0] };
 const fmtDate = d => `${T.days[d.getDay()]} ${d.getDate()} ${T.months[d.getMonth()]}`;
 
 /* ---------- render all text ---------- */
@@ -60,7 +62,7 @@ function render() {
 
   // testimonials
   $('#tsT').innerHTML = `<p class="eyebrow">${T.tsE}</p><h2 class="h2">${T.tsH}</h2>`;
-  $('#tsG').innerHTML = D.testimonials.map(t => `<div class="tc"><img src="${D.imgS(t.img, 160, 160)}" alt="" loading="lazy"><div><q>${t[L].q}</q><div class="foot"><div><b>${t[L].n}</b><small>${t[L].r}</small></div><div class="stars">${ic('star').repeat(5)}</div></div></div></div>`).join('');
+  $('#tsG').innerHTML = D.testimonials.map(t => `<div class="tc"><span class="av">${ini(t[L].n)}</span><div><q>${t[L].q}</q><div class="foot"><div><b>${t[L].n}</b><small>${t[L].r}</small></div><div class="stars">${ic('star').repeat(5)}</div></div></div></div>`).join('');
 
   // articles
   $('#arT').innerHTML = `<p class="eyebrow">${T.arE}</p><h2 class="h2">${T.arH}</h2>`;
@@ -74,7 +76,7 @@ function render() {
     <div class="fld w2"><textarea name="m" placeholder="${T.f.msg}" aria-label="${T.f.msg}"></textarea></div><button class="btn gold">${T.f.send}${arrow}</button>`;
 
   // footer
-  $('#ft').innerHTML = `<div class="wrap ft-g"><div><a href="#home" class="logo"><span class="lg-t"><b class="lg-ar">مكتب راشد للمحاماة<br>والاستشارات القانونية</b><b class="lg-en">RASHID LAW FIRM</b><small>LAW &amp; LEGAL CONSULTATIONS</small></span><img src="assets/img/logo.svg" alt="" class="lg-m"></a><p>${T.ftP}</p>
+  $('#ft').innerHTML = `<div class="wrap ft-g"><div><a href="#home" class="logo"><span class="lg-t"><b class="lg-ar">مكتب راشد للمحاماة<br>والاستشارات القانونية</b><b class="lg-en">RASHID ADVOCATES</b><small>ADVOCATES &amp; LEGAL CONSULTANTS · UAE</small></span><img src="assets/img/logo.svg" alt="" class="lg-m"></a><p>${T.ftP}</p>
      <div class="soc"><a href="#" aria-label="Facebook">${ic('fb')}</a><a href="#" aria-label="LinkedIn">${ic('in')}</a><a href="#" aria-label="Instagram">${ic('ig')}</a><a href="#" aria-label="YouTube">${ic('yt')}</a></div></div>
     <div><h4>${T.ql}</h4><ul>${ids.map((id, i) => `<li><a href="#${id}">${T.nav[i]}</a></li>`).join('')}<li><button data-mine>${T.bk.mine}</button></li></ul></div>
     <div><h4>${T.os}</h4><ul>${D.services.map(s => `<li><button data-sv="${s.k}">${s[L].n}</button></li>`).join('')}</ul></div>
@@ -100,7 +102,7 @@ function bindDynamic() {
   $('#langD').onclick = toggleLang;
   $('#ctF').onsubmit = e => {
     e.preventDefault(); const f = e.target; let ok = true;
-    [f.n, f.p].forEach(i => { const bad = i === f.p ? i.value.replace(/\D/g, '').length < 8 : !i.value.trim(); i.classList.toggle('bad', bad); if (bad) ok = false });
+    [f.n, f.p].forEach(i => { const bad = i === f.p ? !uaeMob(i.value) : !i.value.trim(); i.classList.toggle('bad', bad); if (bad) ok = false });
     if (f.e.value && !/^\S+@\S+\.\S+$/.test(f.e.value)) { f.e.classList.add('bad'); ok = false } else f.e.classList.remove('bad');
     if (!ok) return toast(T.err);
     f.reset(); toast(T.sent);
@@ -157,9 +159,9 @@ function book(svc = '', law = 0) {
     if (b.step === 0) body = `<p class="h4">${bt.svc}</p><div class="opts" style="grid-template-columns:1fr 1fr">${D.services.map(s => `<button class="opt ${b.svc === s.k ? 'on' : ''}" data-b="svc" data-v="${s.k}">${s[L].n}</button>`).join('')}</div>
       <p class="h4">${bt.law}</p><div class="opts" style="grid-template-columns:1fr 1fr"><button class="opt ${!b.law ? 'on' : ''}" data-b="law" data-v="0">${bt.any}</button>${lw.map(l => `<button class="opt ${b.law === l.id ? 'on' : ''}" data-b="law" data-v="${l.id}">${l[L].n}<small>${l[L].r}</small></button>`).join('')}</div>
       <p class="h4">${bt.type}</p><div class="opts c3">${bt.types.map(t => `<button class="opt ${b.type === t[0] ? 'on' : ''}" data-b="type" data-v="${t[0]}">${t[1]}<small>${t[2]}</small><em>${num(t[3])} ${bt.egp}</em></button>`).join('')}</div>`;
-    if (b.step === 1) body = `<p class="h4">${bt.date}</p><div class="days">${days.map((d, i) => `<button class="day ${b.day && b.day.getTime() === d.getTime() ? 'on' : ''}" data-day="${i}" ${d.getDay() === 5 || d.getDay() === 6 ? 'disabled' : ''}>${T.days[d.getDay()]}<b>${num(d.getDate())}</b>${T.months[d.getMonth()]}</button>`).join('')}</div><p class="hint">${bt.closed}</p>
+    if (b.step === 1) body = `<p class="h4">${bt.date}</p><div class="days">${days.map((d, i) => `<button class="day ${b.day && b.day.getTime() === d.getTime() ? 'on' : ''}" data-day="${i}" ${d.getDay() === 0 || d.getDay() === 6 ? 'disabled' : ''}>${T.days[d.getDay()]}<b>${num(d.getDate())}</b>${T.months[d.getMonth()]}</button>`).join('')}</div><p class="hint">${bt.closed}</p>
       ${b.day ? `<p class="h4">${bt.time}</p><div class="times">${SLOTS.map(t => { const x = taken(b.day, b.law, t); return `<button class="opt ${b.time === t ? 'on' : ''}" data-b="time" data-v="${t}" ${x ? `disabled title="${bt.taken}"` : ''}>${fmtTime(t)}</button>` }).join('')}</div>` : ''}`;
-    if (b.step === 2) body = `<div class="fg"><div class="fld"><label>${T.f.name}</label><input id="bn" value="${esc(store.get('me', {}).n || '')}"></div><div class="fld"><label>${T.f.phone}</label><input id="bp" type="tel" placeholder="01x xxxx xxxx" value="${esc(store.get('me', {}).p || '')}"></div>
+    if (b.step === 2) body = `<div class="fg"><div class="fld"><label>${T.f.name}</label><input id="bn" value="${esc(store.get('me', {}).n || '')}"></div><div class="fld"><label>${T.f.phone}</label><input id="bp" type="tel" placeholder="05X XXX XXXX" value="${esc(store.get('me', {}).p || '')}"></div>
       <div class="fld w2"><label>${bt.notes}</label><textarea id="bm"></textarea></div></div>
       <p class="h4">${bt.pay}</p><div class="pm"><label><input type="radio" name="pay" checked><span>${bt.payOffice}<small>${bt.payOfficeD}</small></span></label><label class="dis"><input type="radio" disabled><span>${bt.payCard}<small>Visa · Mastercard · Meeza</small></span><em>${bt.demo}</em></label></div>
       <div class="sumbox"><div><span>${bt.svc}</span><b>${sv(b.svc)[L].n}</b></div><div><span>${bt.law}</span><b>${b.law ? D.lawyers.find(l => l.id === b.law)[L].n : bt.any}</b></div><div><span>${bt.type}</span><b>${ty[1]}</b></div><div><span>${bt.date}</span><b>${fmtDate(b.day)} · ${fmtTime(b.time)}</b></div><div class="g"><span>${bt.fee}</span><span>${num(ty[3])} ${bt.egp}</span></div></div>`;
@@ -172,8 +174,8 @@ function book(svc = '', law = 0) {
       if (b.step === 0) { if (!b.svc) return toast(L === 'en' ? 'Please choose a legal matter.' : 'من فضلك اختر نوع القضية.'); b.step = 1; return draw() }
       if (b.step === 1) { if (!b.day || !b.time) return toast(bt.pick); b.step = 2; return draw() }
       const n = $('#bn'), p = $('#bp'); let ok = true;
-      [[n, !n.value.trim()], [p, p.value.replace(/\D/g, '').length < 10]].forEach(([el, bad]) => { el.classList.toggle('bad', bad); if (bad) ok = false });
-      if (!ok) return toast(T.err);
+      [[n, !n.value.trim()], [p, !uaeMob(p.value)]].forEach(([el, bad]) => { el.classList.toggle('bad', bad); if (bad) ok = false });
+      if (!ok) return toast(uaeMob(p.value) ? T.err : bt.phoneErr);
       store.set('me', { n: n.value, p: p.value });
       const ref = 'RLF-' + Date.now().toString(36).slice(-5).toUpperCase();
       appts.unshift({ ref, svc: b.svc, law: b.law, type: b.type, day: b.day.toDateString(), time: b.time, name: n.value, st: 'ok' }); store.set('appts', appts);
@@ -201,7 +203,7 @@ document.addEventListener('click', e => {
   if ('mine' in d) { $('#drawer').classList.remove('on'); return mine() }
   if (d.cx) { appts[+d.cx].st = 'x'; store.set('appts', appts); return mine() }
 });
-function toggleLang() { L = L === 'en' ? 'ar' : 'en'; store.set('lang', L); close(); render() }
+function toggleLang() { L = L === 'en' ? 'ar' : 'en'; store.set('lang2', L); close(); render() }
 $('#lang').onclick = toggleLang;
 $('#burger').onclick = () => { $('#drawer').classList.add('on'); scrim.classList.add('on') };
 
